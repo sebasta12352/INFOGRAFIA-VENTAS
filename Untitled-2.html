@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taller 2.1 - Procedimientos Almacenados en Oracle</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" />
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
+        .code-block { border-radius: 8px; overflow: hidden; margin: 1.5rem 0; }
+        .flow-step { @apply flex flex-col items-center p-4 bg-white border border-blue-100 rounded-lg shadow-sm text-center; }
+        .nav-link { @apply block px-4 py-2 text-sm text-slate-600 hover:bg-blue-50 hover:text-blue-600 rounded-md transition-all; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 leading-relaxed">
+
+    <!-- Sidebar / Navegación -->
+    <aside class="fixed left-0 top-0 h-screen w-64 bg-white border-r border-slate-200 hidden lg:block overflow-y-auto">
+        <div class="p-6">
+            <h2 class="text-xs font-bold text-slate-400 uppercase tracking-widest">Contenido</h2>
+        </div>
+        <nav class="px-3 pb-10">
+            <a href="#inicio" class="nav-link">Portada</a>
+            <a href="#introduccion" class="nav-link">1. Introducción</a>
+            <a href="#problema" class="nav-link">2. Presentación del Problema</a>
+            <a href="#solucion" class="nav-link">3. Solución Propuesta</a>
+            <a href="#implementacion" class="nav-link">4. Implementación PL/SQL</a>
+            <a href="#flujo" class="nav-link">5. Diagrama de Flujo</a>
+            <a href="#analisis" class="nav-link">6. Análisis Técnico</a>
+            <a href="#er" class="nav-link">7. Diagrama ER</a>
+            <a href="#conclusiones" class="nav-link">Conclusiones</a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="lg:ml-64 p-4 md:p-12 max-w-5xl mx-auto">
+        
+        <!-- Hero Section / Portada -->
+        <header id="inicio" class="mb-16 bg-white p-8 rounded-2xl shadow-sm border border-slate-200">
+            <div class="flex flex-col md:flex-row justify-between items-center mb-8 gap-4">
+                <div class="text-center md:text-left">
+                    <p class="text-blue-600 font-semibold text-sm uppercase tracking-wide">Universidad Andina del Cusco</p>
+                    <h1 class="text-3xl md:text-4xl font-bold mt-2">Taller 2.1: Procedimientos Almacenados en Oracle</h1>
+                    <p class="text-slate-500 mt-2 italic text-sm">"Año de la Recuperación y Consolidación de la Economía Peruana"</p>
+                </div>
+                <div class="flex gap-4">
+                    <div class="w-16 h-16 bg-blue-900 rounded-full flex items-center justify-center text-white font-bold">UAC</div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 pt-8 border-t border-slate-100">
+                <div>
+                    <h3 class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-3">Información del Curso</h3>
+                    <p class="text-sm"><strong>Curso:</strong> Modelado de Base de Datos</p>
+                    <p class="text-sm"><strong>Docente:</strong> Espetia Huamanga, Hugo</p>
+                    <p class="text-sm"><strong>Cusco, Perú - 2026</strong></p>
+                </div>
+                <div>
+                    <h3 class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-3">Integrantes (Grupo: Las fuerzas)</h3>
+                    <ul class="text-sm space-y-1">
+                        <li>• Araoz Tapia Sebastian Joaquin</li>
+                        <li>• León Tarco Rogger Willian</li>
+                        <li>• Quispe Callañaupa Yefry Ciaran</li>
+                    </ul>
+                </div>
+            </div>
+        </header>
+
+        <!-- 1. Introducción -->
+        <section id="introduccion" class="mb-16 scroll-mt-10">
+            <h2 class="text-2xl font-bold mb-6 flex items-center gap-2">
+                <span class="w-8 h-8 bg-blue-100 text-blue-600 flex items-center justify-center rounded-lg text-sm">01</span>
+                Introducción
+            </h2>
+            <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                <p>
+                    En los sistemas modernos de gestión de información, el uso de procedimientos almacenados constituye una estrategia fundamental para mejorar el rendimiento, la seguridad y la organización de la lógica de negocio. Oracle PL/SQL permite desarrollar soluciones robustas que se ejecutan directamente en el servidor.
+                </p>
+            </div>
+        </section>
+
+        <!-- 2. Problema -->
+        <section id="problema" class="mb-16 scroll-mt-10">
+            <h2 class="text-2xl font-bold mb-6 flex items-center gap-2">
+                <span class="w-8 h-8 bg-blue-100 text-blue-600 flex items-center justify-center rounded-lg text-sm">02</span>
+                Presentación del Problema
+            </h2>
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="bg-red-50 p-6 rounded-xl border border-red-100">
+                    <h3 class="font-bold text-red-700 mb-3 uppercase text-xs">Problemáticas Identificadas</h3>
+                    <ul class="space-y-2 text-sm text-red-800">
+                        <li class="flex items-start gap-2"><span>⚠️</span> Errores humanos en registro de datos.</li>
+                        <li class="flex items-start gap-2"><span>⚠️</span> Inconsistencias en el inventario.</li>
+                        <li class="flex items-start gap-2"><span>⚠️</span> Duplicidad de información.</li>
+                        <li class="flex items-start gap-2"><span>⚠️</span> Bajo rendimiento por múltiples consultas externas.</li>
+                    </ul>
+                </div>
+                <div class="flex items-center text-slate-600 italic">
+                    <p>La lógica de negocio distribuida fuera de la base de datos incrementa la complejidad y dificulta el mantenimiento del sistema de ventas y reparaciones.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Solución -->
+        <section id="solucion" class="mb-16 scroll-mt-10">
+            <h2 class="text-2xl font-bold mb-6 flex items-center gap-2">
+                <span class="w-8 h-8 bg-blue-100 text-blue-600 flex items-center justify-center rounded-lg text-sm">03</span>
+                Solución Propuesta
+            </h2>
+            <p class="mb-6">Uso de <strong>PL/SQL</strong> para encapsular la lógica directamente en el motor de base de datos. Los beneficios principales incluyen:</p>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="bg-white p-4 rounded-lg border border-slate-200 text-center shadow-sm">
+                    <div class="text-2xl mb-1 text-blue-600">⚡</div>
+                    <p class="text-xs font-bold uppercase">Rendimiento</p>
+                </div>
+                <div class="bg-white p-4 rounded-lg border border-slate-200 text-center shadow-sm">
+                    <div class="text-2xl mb-1 text-blue-600">🛡️</div>
+                    <p class="text-xs font-bold uppercase">Seguridad</p>
+                </div>
+                <div class="bg-white p-4 rounded-lg border border-slate-200 text-center shadow-sm">
+                    <div class="text-2xl mb-1 text-blue-600">🤖</div>
+                    <p class="text-xs font-bold uppercase">Automatización</p>
+                </div>
+                <div class="bg-white p-4 rounded-lg border border-slate-200 text-center shadow-sm">
+                    <div class="text-2xl mb-1 text-blue-600">🎯</div>
+                    <p class="text-xs font-bold uppercase">Integridad</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Implementación (Código) -->
+        <section id="implementacion" class="mb-16 scroll-mt-10">
+            <h2 class="text-2xl font-bold mb-6 flex items-center gap-2">
+                <span class="w-8 h-8 bg-blue-100 text-blue-600 flex items-center justify-center rounded-lg text-sm">04</span>
+                Descripción de la Implementación
+            </h2>
+            
+            <!-- Codigo 1 -->
+            <div class="mb-10">
+                <h3 class="font-semibold text-lg mb-2">4.2 Registro de Clientes</h3>
+                <div class="code-block">
+                    <pre><code class="language-sql">CREATE OR REPLACE PROCEDURE RegistrarCliente (
+    p_id NUMBER,
+    p_nombre VARCHAR2,
+    p_telefono VARCHAR2
+) IS
+BEGIN
+    INSERT INTO Cliente (ClienteID, Nombre, Telefono)
+    VALUES (p_id, p_nombre, p_telefono);
+    DBMS_OUTPUT.PUT_LINE('Cliente registrado correctamente');
+EXCEPTION
+    WHEN DUP_VAL_ON_INDEX THEN
+        DBMS_OUTPUT.PUT_LINE('Error: Cliente ya existe');
+END;</code></pre>
+                </div>
+            </div>
+
+            <!-- Codigo 2 -->
+            <div class="mb-10">
+                <h3 class="font-semibold text-lg mb-2">4.3 Registro de Ventas</h3>
+                <div class="code-block">
+                    <pre><code class="language-sql">CREATE OR REPLACE PROCEDURE RegistrarVenta (
+    p_id NUMBER, p_tipo VARCHAR2, p_cliente NUMBER,
+    p_empleado NUMBER, p_estado VARCHAR2
+) IS
+BEGIN
+    INSERT INTO Transaccion (
+        TransaccionID, Tipo, Fecha, ClienteID, 
+        EmpleadoID, TotalCosto, Estado
+    ) VALUES (
+        p_id, p_tipo, SYSDATE, p_cliente, 
+        p_empleado, 0, p_estado
+    );
+    DBMS_OUTPUT.PUT_LINE('Venta registrada correctamente');
+EXCEPTION
+    WHEN OTHERS THEN
+        DBMS_OUTPUT.PUT_LINE('Error al registrar venta');
+END;</code></pre>
+                </div>
+            </div>
+
+            <!-- Codigo 3 -->
+            <div class="mb-10">
+                <h3 class="font-semibold text-lg mb-2">4.4 Control de Inventario y Detalle</h3>
+                <div class="code-block">
+                    <pre><code class="language-sql">CREATE OR REPLACE PROCEDURE AgregarDetalleVenta (
+    p_transaccion NUMBER, p_producto NUMBER, p_cantidad NUMBER
+) IS
+    v_precio NUMBER; v_stock NUMBER;
+BEGIN
+    SELECT Precio, Stock INTO v_precio, v_stock 
+    FROM Producto WHERE ProductoID = p_producto;
+
+    IF v_stock < p_cantidad THEN
+        DBMS_OUTPUT.PUT_LINE('Error: Stock insuficiente');
+        RETURN;
+    END IF;
+
+    INSERT INTO Transaccion_Detalle (TransaccionID, ProductoID, Cantidad, PrecioCostoUnitario)
+    VALUES (p_transaccion, p_producto, p_cantidad, v_precio);
+
+    UPDATE Transaccion SET TotalCosto = TotalCosto + (v_precio * p_cantidad)
+    WHERE TransaccionID = p_transaccion;
+
+    UPDATE Producto SET Stock = Stock - p_cantidad
+    WHERE ProductoID = p_producto;
+
+    DBMS_OUTPUT.PUT_LINE('Detalle agregado y stock actualizado');
+EXCEPTION
+    WHEN NO_DATA_FOUND THEN
+        DBMS_OUTPUT.PUT_LINE('Error: Producto no existe');
+END;</code></pre>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Flujo -->
+        <section id="flujo" class="mb-16 scroll-mt-10">
+            <h2 class="text-2xl font-bold mb-6 flex items-center gap-2">
+                <span class="w-8 h-8 bg-blue-100 text-blue-600 flex items-center justify-center rounded-lg text-sm">05</span>
+                Diagrama de Flujo del Proceso
+            </h2>
+            <div class="bg-slate-100 p-8 rounded-2xl flex flex-col items-center gap-4 overflow-x-auto">
+                <div class="w-32 py-2 bg-blue-600 text-white rounded-full text-center text-sm font-bold shadow-md">Inicio</div>
+                <div class="w-1 h-8 bg-blue-300"></div>
+                <div class="w-48 py-3 bg-white border border-slate-300 rounded-md text-center text-xs shadow-sm">Recibir datos (cliente, producto, cantidad)</div>
+                <div class="w-1 h-8 bg-blue-300"></div>
+                <div class="w-48 py-3 bg-white border border-slate-300 rounded-md text-center text-xs shadow-sm">Validar stock</div>
+                <div class="w-1 h-8 bg-blue-300"></div>
+                <div class="w-40 h-24 bg-yellow-50 border-2 border-yellow-200 rotate-45 flex items-center justify-center text-center shadow-sm">
+                    <span class="-rotate-45 text-[10px] font-bold">¿Stock suficiente?</span>
+                </div>
+                <div class="flex gap-20 -mt-6">
+                    <div class="flex flex-col items-center">
+                        <p class="text-xs text-red-500 font-bold mb-2">No</p>
+                        <div class="w-32 py-2 bg-red-100 border border-red-200 text-red-700 rounded-md text-center text-[10px]">Error: Falta Inventario</div>
+                    </div>
+                    <div class="flex flex-col items-center">
+                        <p class="text-xs text-green-500 font-bold mb-2">Si</p>
+                        <div class="w-48 py-3 bg-white border border-slate-300 rounded-md text-center text-xs shadow-sm">Actualizar Transacción / Stock</div>
+                        <div class="w-1 h-6 bg-blue-300"></div>
+                        <div class="w-32 py-2 bg-green-600 text-white rounded-full text-center text-sm font-bold shadow-md">Fin Exitoso</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. ER Diagram -->
+        <section id="er" class="mb-16 scroll-mt-10">
+            <h2 class="text-2xl font-bold mb-6 flex items-center gap-2">
+                <span class="w-8 h-8 bg-blue-100 text-blue-600 flex items-center justify-center rounded-lg text-sm">07</span>
+                Esquema de Base de Datos (ER)
+            </h2>
+            <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <!-- Tabla Producto -->
+                    <div class="border rounded-md">
+                        <div class="bg-slate-800 text-white p-2 text-xs font-bold uppercase">PRODUCTO</div>
+                        <ul class="p-3 text-xs space-y-1">
+                            <li class="font-bold text-blue-600">🔑 ProductoID</li>
+                            <li>Nombre (VARCHAR2)</li>
+                            <li>Precio (NUMBER)</li>
+                            <li>Stock (NUMBER)</li>
+                        </ul>
+                    </div>
+                    <!-- Tabla Transaccion -->
+                    <div class="border rounded-md">
+                        <div class="bg-slate-800 text-white p-2 text-xs font-bold uppercase">TRANSACCION</div>
+                        <ul class="p-3 text-xs space-y-1">
+                            <li class="font-bold text-blue-600">🔑 TransaccionID</li>
+                            <li>Tipo / Fecha</li>
+                            <li>ClienteID (FK)</li>
+                            <li>TotalCosto</li>
+                        </ul>
+                    </div>
+                    <!-- Tabla Reparacion -->
+                    <div class="border rounded-md">
+                        <div class="bg-slate-800 text-white p-2 text-xs font-bold uppercase">REPARACION</div>
+                        <ul class="p-3 text-xs space-y-1">
+                            <li class="font-bold text-blue-600">🔑 TransaccionID (PF)</li>
+                            <li>IMEI</li>
+                            <li>Costo</li>
+                            <li>Estado</li>
+                        </ul>
+                    </div>
+                </div>
+                <p class="mt-4 text-[10px] text-slate-400 italic">Modelo simplificado según implementación del taller.</p>
+            </div>
+        </section>
+
+        <!-- Conclusiones -->
+        <section id="conclusiones" class="mb-20 scroll-mt-10">
+            <h2 class="text-2xl font-bold mb-6 flex items-center gap-2">Conclusiones</h2>
+            <div class="bg-blue-600 text-white p-8 rounded-2xl shadow-xl">
+                <ul class="space-y-4">
+                    <li class="flex gap-3">
+                        <span class="text-blue-200">✔</span>
+                        <p>Los procedimientos almacenados permiten implementar arquitecturas más robustas y seguras.</p>
+                    </li>
+                    <li class="flex gap-3">
+                        <span class="text-blue-200">✔</span>
+                        <p>La integración de validaciones mejora significativamente la calidad de los datos.</p>
+                    </li>
+                    <li class="flex gap-3">
+                        <span class="text-blue-200">✔</span>
+                        <p>Recomendado para sistemas empresariales con altos volúmenes de datos.</p>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <footer class="border-t border-slate-200 pt-10 pb-20 text-center text-sm text-slate-400">
+            <p>Repositorio de software: <a href="https://github.com/024101215f-yefry/Scripts-de-Oracle-" class="text-blue-500 hover:underline">GitHub Scripts-de-Oracle</a></p>
+            <p class="mt-2">© 2026 Universidad Andina del Cusco - Grupo "Las fuerzas"</p>
+        </footer>
+
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-sql.min.js"></script>
+</body>
+</html>
